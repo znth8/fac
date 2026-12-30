@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "artifact_id": "demo-video-001",
+  "artifact_class": "video",
+  "source": {"repository": "znth8/fac", "commit": "0123456789abcdef"},
+  "created_at": "2026-12-31T00:00:00Z",
+  "data_classification": "synthetic",
+  "rights_status": "review_required",
+  "files": [{"path":"demo.txt","size_bytes":18,"sha256":"7c4a8d09ca3762af61e59520943dc26494f8941b5e4f5f7c9c2d7a3b8c4e7f11"}],
+  "status": "candidate",
+  "limitations": ["Synthetic example; replace digest and file metadata before verification."]
+}
