@@ -23,3 +23,5 @@ jobs:
         run: python -m compileall -q tools tests
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Verify synthetic example manifest
+        run: python tools/verify_manifest.py examples/artifact-manifest.example.json examples/artifacts
