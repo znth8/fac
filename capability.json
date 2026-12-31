@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "repository": "znth8/fac",
+  "visibility": "public",
+  "mandate": "Develop artifact-production foundations, strict manifests, provenance, file-integrity verification, and candidate-quality controls.",
+  "service_modes": [
+    "native",
+    "universal"
+  ],
+  "universal_scope": "Validate public or synthetic artifact manifests and file integrity for compatible artifact classes. Manifest integrity is not release approval or external delivery.",
+  "execution_scope": "repository_local",
+  "external_intake_enabled": false,
+  "capabilities": [
+    {
+      "id": "artifact.manifest.validate",
+      "description": "Validate artifact manifest v1 fields, artifact class, source provenance, data classification, rights status, file inventory, safe paths, and candidate/acceptance consistency.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "artifact_manifest_json"
+      ],
+      "outputs": [
+        "manifest_validation_result"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "tools/verify_manifest.py",
+        "contracts/artifact-manifest.v1.schema.json",
+        "tests/test_verify_manifest.py"
+      ]
+    },
+    {
+      "id": "artifact.integrity.verify",
+      "description": "Verify file size and SHA-256 for manifest-listed regular files within a bounded local artifact root.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "artifact_manifest_json",
+        "local_artifact_root"
+      ],
+      "outputs": [
+        "integrity_verification_result"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "tools/verify_manifest.py",
+        "tests/test_verify_manifest.py"
+      ]
+    }
+  ],
+  "security": {
+    "private_source_access": false,
+    "credentials_required": false,
+    "remote_dispatch": false,
+    "cross_repository_access": false,
+    "shared_compute": false,
+    "paid_compute": false,
+    "external_upload": false
+  },
+  "limitations": [
+    "The current foundation verifies manifests and file digests; it is not a general-purpose media generator.",
+    "A valid digest does not prove ownership, rights, approval, publication, or delivery.",
+    "No remote task intake or external artifact transfer is enabled."
+  ]
+}
