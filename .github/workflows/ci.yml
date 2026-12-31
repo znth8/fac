@@ -48,7 +48,7 @@ jobs:
           })
           with open("dist/validation-evidence.json", "w", encoding="utf-8") as stream:
               json.dump(evidence, stream, sort_keys=True, indent=2)
-              stream.write("\\n")
+              stream.write("\n")
           PY
       - name: Upload public validation evidence for archive-only intake
         if: github.ref == 'refs/heads/main'
