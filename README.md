@@ -8,6 +8,7 @@ FAC is the public, repository-local foundation for validating candidate artifact
 - Strict validation of artifact identity, source commit provenance, classification, rights-review metadata, candidate status, and safe relative paths.
 - SHA-256 and byte-size verification for regular files inside a bounded, symlink-free local artifact root.
 - A dependency-free CLI and GitHub Actions tests covering malformed metadata, secret-like data, duplicate paths/JSON keys, traversal, symlinks, and integrity mismatches.
+- On `main` only, CI emits a small sanitized `execution_evidence` JSON artifact with commit/run provenance and a seven-day retention period for explicit KIT archive-only intake. No source code, secrets, private data, or remote execution is included.
 
 ## Quick start
 
@@ -44,4 +45,4 @@ The manifest and digest are evidence about the files that were checked. They do 
 
 ## Status
 
-Candidate manifest validation and local file-integrity verification are implemented and covered by repository-local CI. General-purpose video/image/audio/application/game generation, production recipes, quality inspection, and authenticated external artifact transfer remain unimplemented or unverified.
+Candidate manifest validation and local file-integrity verification are implemented and covered by repository-local CI. Main-branch validation evidence is emitted as a short-lived Actions artifact; KIT retrieval remains a separate manual, archive-only operation. General-purpose video/image/audio/application/game generation, production recipes, quality inspection, and authenticated external artifact transfer remain unimplemented or unverified.
