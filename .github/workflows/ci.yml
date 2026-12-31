@@ -23,5 +23,7 @@ jobs:
         run: python -m compileall -q tools tests
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Validate manifest JSON Schema syntax
+        run: python -c "import json; json.load(open('contracts/artifact-manifest.v1.schema.json', encoding='utf-8'))"
       - name: Verify synthetic example manifest
         run: python tools/verify_manifest.py examples/artifact-manifest.example.json examples/artifacts
