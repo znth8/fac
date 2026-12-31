@@ -68,6 +68,10 @@ class ManifestTests(unittest.TestCase):
         value["status"] = "accepted"
         self.assertIn("status_invalid", validate_manifest(value))
 
+    def test_missing_artifact_root_fails_closed(self):
+        missing = self.root / "missing"
+        self.assertEqual(verify_files(missing, self.manifest), ["artifact_root_unavailable"])
+
     def test_file_symlink_rejected(self):
         target = self.root / "target.txt"
         target.write_text("external")
