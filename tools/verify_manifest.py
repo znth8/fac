@@ -151,7 +151,10 @@ def _safe_regular_file(root, relative_path):
 
 def verify_files(root, manifest):
     root_path = Path(root)
-    root_info = root_path.lstat()
+    try:
+        root_info = root_path.lstat()
+    except OSError:
+        return ["artifact_root_unavailable"]
     if stat.S_ISLNK(root_info.st_mode) or not stat.S_ISDIR(root_info.st_mode):
         return ["artifact_root_must_be_regular_directory"]
     root_path = root_path.resolve(strict=True)
